@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#060b16">
+<title>OK TV — Download APK (Firestick &amp; Android TV)</title>
+<style>
+  :root {
+    --bg: #060b16;
+    --card: rgba(15, 24, 44, 0.88);
+    --card-border: rgba(56, 189, 248, 0.24);
+    --sky: #38bdf8;
+    --emerald: #10b981;
+    --emerald-dark: #059669;
+    --amber: #fbbf24;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 42%),
+      radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.13), transparent 40%),
+      var(--bg);
+    color: var(--text);
+    padding: 20px 16px 36px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 13px; }
+  .brand-title { font-size: 22px; font-weight: 800; letter-spacing: 0.4px; margin: 0; }
+  .brand-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge-ver {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.42);
+    color: #34d399; font-size: 12.5px; font-weight: 700;
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #10b981;
+    box-shadow: 0 0 8px #10b981;
+  }
+  .lang-btn {
+    background: rgba(15, 24, 44, 0.9); color: var(--muted);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 10px; padding: 6px 11px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .lang-btn.active {
+    color: var(--text); border-color: var(--sky);
+    background: rgba(56, 189, 248, 0.16);
+  }
+  .hero {
+    display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 18px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 22px; padding: 26px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    margin-bottom: 18px;
+  }
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; padding: 20px; }
+  }
+  .hero h1 {
+    font-size: clamp(23px, 3.3vw, 31px); line-height: 1.2;
+    margin: 0 0 10px; font-weight: 850;
+  }
+  .hero p {
+    margin: 0 0 18px; color: var(--muted); font-size: 14.5px; line-height: 1.55;
+  }
+  .dl-btn {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    width: 100%; text-decoration: none;
+    background: linear-gradient(135deg, #10b981 0%, #0284c7 100%);
+    color: #ffffff; font-size: 18px; font-weight: 800;
+    padding: 17px 22px; border-radius: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 10px 28px rgba(16, 185, 129, 0.34);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    cursor: pointer; text-align: center;
+  }
+  .dl-btn:hover, .dl-btn:focus, .dl-btn:focus-visible {
+    outline: none;
+    transform: scale(1.018);
+    border-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.55), 0 16px 36px rgba(16, 185, 129, 0.5);
+  }
+  .compat {
+    font-size: 12px; color: var(--muted); margin-top: 9px; text-align: center;
+  }
+  .short-box {
+    margin-top: 18px; background: #070d19;
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    border-radius: 15px; padding: 14px 16px;
+  }
+  .short-lbl {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.9px; color: var(--amber); margin-bottom: 6px;
+  }
+  .short-url {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: clamp(18px, 2.6vw, 24px); font-weight: 800;
+    color: var(--sky); letter-spacing: 0.5px; word-break: break-all;
+  }
+  .act-row {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 11px;
+  }
+  .sec-btn {
+    flex: 1; min-width: 155px;
+    background: rgba(56, 189, 248, 0.11);
+    color: #e2e8f0; border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 10px; padding: 9px 12px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; transition: all 0.14s ease;
+  }
+  .sec-btn:hover, .sec-btn:focus, .sec-btn:focus-visible,
+  .lang-btn:focus, .lang-btn:focus-visible {
+    outline: none; border-color: #ffffff;
+    background: rgba(56, 189, 248, 0.24);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45);
+  }
+  .qr-panel {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: rgba(7, 13, 25, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 18px; padding: 20px; text-align: center;
+  }
+  .qr-frame {
+    background: #ffffff; padding: 10px; border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    display: inline-flex;
+  }
+  .qr-cap {
+    margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--text);
+  }
+  .qr-sub {
+    margin-top: 4px; font-size: 11.5px; color: var(--muted); line-height: 1.4;
+  }
+  .steps-title {
+    font-size: 16px; font-weight: 800; margin: 0 0 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  @media (max-width: 780px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+  .step-card {
+    background: var(--card);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 18px; padding: 18px;
+  }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 9px;
+    background: rgba(56, 189, 248, 0.16); color: var(--sky);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-weight: 800; font-size: 14px; margin-bottom: 10px;
+  }
+  .step-card h3 { margin: 0 0 7px; font-size: 15px; font-weight: 800; }
+  .step-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.52; }
+  .step-card code {
+    color: var(--sky); background: #070d19; padding: 2px 6px;
+    border-radius: 6px; font-weight: 700;
+  }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #10b981; color: #04130d; font-weight: 800; font-size: 13.5px;
+    padding: 10px 18px; border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <svg width="48" height="48" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="108" height="108" rx="20" fill="#0B1220"/>
+        <rect x="3" y="3" width="102" height="102" rx="17" fill="none" stroke="#38BDF8" stroke-width="3.5"/>
+        <circle cx="35" cy="54" r="18" fill="none" stroke="#38BDF8" stroke-width="7"/>
+        <path d="M62 36V72M62 54L82 36M62 54L83 72" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="brand-title">OK TV</div>
+        <div class="brand-sub" data-i18n="brandSub">Smart TV, Amazon Firestick &amp; Android Edition</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="badge-ver"><span class="dot"></span> <span id="ver-label">v1.3.17</span> · <span data-i18n="officialBadge">Oficial</span></span>
+      <button type="button" class="lang-btn" id="btn-ro" onclick="setLang('ro')">🇷🇴 RO</button>
+      <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">🇬🇧 EN</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1 data-i18n="heroTitle">Instalare Rapidă pe Firestick &amp; Android TV</h1>
+      <p data-i18n="heroDesc">Apasă butonul de mai jos cu telecomanda (OK) pentru a descărca ultima versiune oficială OK TV. Include Smart Multi-DNS și protecție Anti-Block integrată.</p>
+
+      <a id="dl-btn" class="dl-btn" href="https://github.com/Mafy87/oktv-bootstrap/releases/download/v1.3.17/OK_TV_v1.3.17.apk" data-direct="https://github.com/Mafy87/oktv-bootstrap/releases/download/v1.3.17/OK_TV_v1.3.17.apk" autofocus tabindex="1">
+        <span>⬇️</span>
+        <span id="dl-btn-txt">DESCARCĂ OK TV APK (v1.3.17)</span>
+      </a>
+      <div class="compat" data-i18n="compatTxt">Compatibil cu Fire TV Stick (HD / 4K / Max), Google TV, Xiaomi, Sony, TCL, Philips, Nvidia Shield &amp; Telefon Android</div>
+
+      <div class="short-box">
+        <div class="short-lbl" data-i18n="shortLbl">🔥 Link scurt direct pentru aplicația „Downloader” pe Firestick:</div>
+        <div class="short-url" id="short-url-txt">ro.mcmotors.top/apk</div>
+        <div class="act-row">
+          <button type="button" class="sec-btn" onclick="copyDirectLink()" tabindex="2" data-i18n="btnCopyLink">📋 Copiază Link Direct</button>
+          <button type="button" class="sec-btn" onclick="copyWhatsAppGuide()" tabindex="3" data-i18n="btnCopyWa">💬 Copiază Ghidul WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="qr-panel">
+      <div class="qr-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" width="164" height="164" shape-rendering="crispEdges" role="img" aria-label="QR Download OK TV APK"><rect width="33" height="33" rx="2" fill="#ffffff"/><path d="M4 4h7v1h-7zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM16 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h3v1h-3zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h3v1h-3zM16 7h3v1h-3zM22 7h1v1h-1zM24 7h3v1h-3zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h3v1h-3zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM15 9h3v1h-3zM19 9h1v1h-1zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h7v1h-7zM13 11h3v1h-3zM18 11h3v1h-3zM4 12h5v1h-5zM10 12h4v1h-4zM15 12h3v1h-3zM19 12h3v1h-3zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM4 13h3v1h-3zM9 13h1v1h-1zM14 13h1v1h-1zM16 13h2v1h-2zM20 13h1v1h-1zM23 13h1v1h-1zM27 13h1v1h-1zM4 14h1v1h-1zM6 14h2v1h-2zM9 14h2v1h-2zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h5v1h-5zM24 14h2v1h-2zM27 14h2v1h-2zM5 15h4v1h-4zM11 15h1v1h-1zM15 15h2v1h-2zM20 15h2v1h-2zM28 15h1v1h-1zM5 16h2v1h-2zM8 16h4v1h-4zM13 16h6v1h-6zM22 16h3v1h-3zM26 16h3v1h-3zM4 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h4v1h-4zM13 18h2v1h-2zM16 18h1v1h-1zM18 18h4v1h-4zM23 18h3v1h-3zM27 18h2v1h-2zM4 19h1v1h-1zM7 19h2v1h-2zM11 19h3v1h-3zM16 19h1v1h-1zM19 19h2v1h-2zM23 19h2v1h-2zM28 19h1v1h-1zM4 20h3v1h-3zM8 20h6v1h-6zM17 20h2v1h-2zM20 20h5v1h-5zM26 20h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM19 21h2v1h-2zM24 21h2v1h-2zM4 22h7v1h-7zM12 22h3v1h-3zM17 22h2v1h-2zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h3v1h-3zM4 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h2v1h-2zM27 23h1v1h-1zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM12 24h3v1h-3zM16 24h9v1h-9zM26 24h1v1h-1zM4 25h1v1h-1zM6 25h3v1h-3zM10 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM20 25h3v1h-3zM24 25h5v1h-5zM4 26h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM12 26h2v1h-2zM19 26h1v1h-1zM25 26h2v1h-2zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h4v1h-4zM19 27h3v1h-3zM23 27h3v1h-3zM28 27h1v1h-1zM4 28h7v1h-7zM12 28h2v1h-2zM15 28h3v1h-3zM21 28h8v1h-8z" fill="#070d19"/></svg></div>
+      <div class="qr-cap" data-i18n="qrCap">📱 Scanează cu telefonul</div>
+      <div class="qr-sub" data-i18n="qrSub">Îndreaptă camera telefonului spre codul QR pentru descărcare directă APK sau trimitere pe TV.</div>
+    </div>
+  </div>
+
+  <h2 class="steps-title" data-i18n="stepsTitle">📺 Ghid de Instalare în 3 Pași pe Amazon Firestick / Google TV</h2>
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h3 data-i18n="s1Title">Instalează „Downloader”</h3>
+      <p data-i18n="s1Desc">Deschide magazinul <b>Appstore</b> pe Firestick (sau <b>Google Play</b> pe Android TV), caută aplicația gratuită portocalie <b>Downloader</b> și instaleaz-o.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h3 data-i18n="s2Title">Permite „Unknown Apps”</h3>
+      <p data-i18n="s2Desc">Mergi în <b>Settings ⚙️ → My Fire TV → Developer Options → Install Unknown Apps</b> și setează <b>Downloader</b> pe <b>ON</b>.<br><span style="color:#fbbf24;font-size:12px;">(Dacă lipsește Developer Options: intră la <b>About</b> și apasă de <b>7 ori OK</b> pe <b>Fire TV Stick</b>).</span></p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h3 data-i18n="s3Title">Descarcă &amp; Activează Codul</h3>
+      <p data-i18n="s3Desc">Deschide <b>Downloader</b>, scrie <code>ro.mcmotors.top/apk</code> și apasă <b>GO</b> → <b>Install</b> → <b>Open</b>. Pe TV va apărea codul din 8 caractere pentru activare!</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copiat!</div>
+
+<script>
+(function() {
+  var VER = "1.3.17";
+  var SHORT_APK = "ro.mcmotors.top/apk";
+  var SHORT_TV = "ro.mcmotors.top/tv";
+  var FULL_APK = "https://ro.mcmotors.top/apk";
+  var I18N = {
+    ro: {
+      brandSub: "Smart TV, Amazon Firestick & Android Edition",
+      officialBadge: "Oficial",
+      heroTitle: "Instalare Rapidă pe Firestick & Android TV",
+      heroDesc: "Apasă butonul de mai jos cu telecomanda (OK) pentru a descărca ultima versiune oficială OK TV. Include Smart Multi-DNS și protecție Anti-Block integrată.",
+      dlBtn: "DESCARCĂ OK TV APK (v" + VER + ")",
+      compatTxt: "Compatibil cu Fire TV Stick (HD / 4K / Max), Google TV, Xiaomi, Sony, TCL, Philips, Nvidia Shield & Telefon Android",
+      shortLbl: "🔥 Link scurt direct pentru aplicația „Downloader” pe Firestick:",
+      btnCopyLink: "📋 Copiază Link Direct",
+      btnCopyWa: "💬 Copiază Ghidul WhatsApp",
+      qrCap: "📱 Scanează cu telefonul",
+      qrSub: "Îndreaptă camera telefonului spre codul QR pentru descărcare directă APK sau trimitere pe TV.",
+      stepsTitle: "📺 Ghid de Instalare în 3 Pași pe Amazon Firestick / Google TV",
+      s1Title: "Instalează „Downloader”",
+      s1Desc: "Deschide magazinul <b>Appstore</b> pe Firestick (sau <b>Google Play</b> pe Android TV), caută aplicația gratuită portocalie <b>Downloader</b> și instaleaz-o.",
+      s2Title: "Permite „Unknown Apps”",
+      s2Desc: "Mergi în <b>Settings ⚙️ → My Fire TV → Developer Options → Install Unknown Apps</b> și setează <b>Downloader</b> pe <b>ON</b>.<br><span style='color:#fbbf24;font-size:12px;'>(Dacă lipsește Developer Options: intră la <b>About</b> și apasă de <b>7 ori OK</b> pe <b>Fire TV Stick</b>).</span>",
+      s3Title: "Descarcă & Activează Codul",
+      s3Desc: "Deschide <b>Downloader</b>, scrie <code>" + SHORT_APK + "</code> și apasă <b>GO</b> → <b>Install</b> → <b>Open</b>. Pe TV va apărea codul din 8 caractere pentru activare!",
+      copiedLink: "✅ Link copiat: " + FULL_APK,
+      copiedWa: "✅ Ghidul WhatsApp a fost copiat!",
+      waMsg: "📺 *Instalare Rapidă OK TV (Firestick / Android TV)*\n\n" +
+             "1️⃣ Deschide magazinul de aplicații pe TV (*Appstore* sau *Google Play*) și instalează aplicația gratuită *Downloader* (iconița portocalie).\n" +
+             "2️⃣ Pe Firestick: mergi la *Settings → My Fire TV → Developer Options → Install Unknown Apps* și activează *Downloader = ON* _(dacă nu vezi Developer Options, intră la About și apasă de 7 ori OK pe Fire TV Stick)_.\n" +
+             "3️⃣ Deschide *Downloader*, scrie exact:\n👉 *" + SHORT_APK + "*\nși apasă *GO* → *Install* → *Open*.\n\n" +
+             "🔑 După deschidere, trimite-mi codul din 8 caractere afișat pe ecranul televizorului pentru activare instantă!\n" +
+             "🌐 Pagină ghid & telefon: https://" + SHORT_TV
+    },
+    en: {
+      brandSub: "Smart TV, Amazon Firestick & Android Edition",
+      officialBadge: "Official",
+      heroTitle: "Quick Install for Firestick & Android TV",
+      heroDesc: "Press OK on your TV remote on the button below to download the latest official OK TV release with built-in Smart Multi-DNS & Anti-Block protection.",
+      dlBtn: "DOWNLOAD OK TV APK (v" + VER + ")",
+      compatTxt: "Compatible with Amazon Fire TV Stick (HD / 4K / Max), Google TV, Xiaomi, Sony, TCL, Philips, Nvidia Shield & Android Phones",
+      shortLbl: "🔥 Direct short URL to type in the Firestick 'Downloader' app:",
+      btnCopyLink: "📋 Copy Direct Link",
+      btnCopyWa: "💬 Copy WhatsApp Guide",
+      qrCap: "📱 Scan with your phone",
+      qrSub: "Point your phone camera at the QR code to download the APK directly.",
+      stepsTitle: "📺 3-Step Setup Guide for Amazon Firestick / Google TV",
+      s1Title: "Install 'Downloader'",
+      s1Desc: "Open the <b>Appstore</b> on Firestick (or <b>Google Play</b> on Android TV), search for the free orange <b>Downloader</b> app and install it.",
+      s2Title: "Allow 'Unknown Apps'",
+      s2Desc: "Go to <b>Settings ⚙️ → My Fire TV → Developer Options → Install Unknown Apps</b> and turn <b>Downloader</b> <b>ON</b>.<br><span style='color:#fbbf24;font-size:12px;'>(If Developer Options is hidden: open <b>About</b> and press <b>OK 7 times</b> on <b>Fire TV Stick</b>).</span>",
+      s3Title: "Download & Activate TV",
+      s3Desc: "Open <b>Downloader</b>, type <code>" + SHORT_APK + "</code> and press <b>GO</b> → <b>Install</b> → <b>Open</b>. Send the 8-character code shown on screen to activate!",
+      copiedLink: "✅ Link copied: " + FULL_APK,
+      copiedWa: "✅ WhatsApp guide copied!",
+      waMsg: "📺 *OK TV Quick Install (Firestick / Android TV)*\n\n" +
+             "1️⃣ Open the *Appstore* (or *Google Play*) on your TV and install the free *Downloader* app (orange icon).\n" +
+             "2️⃣ On Firestick: go to *Settings → My Fire TV → Developer Options → Install Unknown Apps* and turn *Downloader = ON* _(if Developer Options is hidden, go to About and press OK 7 times on Fire TV Stick)_.\n" +
+             "3️⃣ Open *Downloader*, type:\n👉 *" + SHORT_APK + "*\nand press *GO* → *Install* → *Open*.\n\n" +
+             "🔑 Once opened, send me the 8-character code displayed on your TV screen for instant activation!\n" +
+             "🌐 Web page & QR: https://" + SHORT_TV
+    }
+  };
+
+  var curLang = "ro";
+
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.className = "toast show";
+    setTimeout(function() { t.className = "toast"; }, 2600);
+  }
+
+  function copyText(txt, toastMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() { showToast(toastMsg); }).catch(function() { fallbackCopy(txt, toastMsg); });
+    } else {
+      fallbackCopy(txt, toastMsg);
+    }
+  }
+
+  function fallbackCopy(txt, toastMsg) {
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast(toastMsg); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  window.setLang = function(l) {
+    curLang = (l === "en") ? "en" : "ro";
+    var d = I18N[curLang];
+    document.getElementById("btn-ro").className = "lang-btn" + (curLang === "ro" ? " active" : "");
+    document.getElementById("btn-en").className = "lang-btn" + (curLang === "en" ? " active" : "");
+    document.getElementById("dl-btn-txt").textContent = d.dlBtn;
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute("data-i18n");
+      if (d[k]) nodes[i].innerHTML = d[k];
+    }
+  };
+
+  window.copyDirectLink = function() {
+    copyText(FULL_APK, I18N[curLang].copiedLink);
+  };
+
+  window.copyWhatsAppGuide = function() {
+    copyText(I18N[curLang].waMsg, I18N[curLang].copiedWa);
+  };
+
+  setLang(curLang);
+  setTimeout(function() {
+    var btn = document.getElementById("dl-btn");
+    if (btn) { try { btn.focus(); } catch (e) {} }
+    if (window.location.search.indexOf("dl=1") !== -1) {
+      var b = document.getElementById("dl-btn"); if (b && b.href) window.location.href = b.href;
+    }
+  }, 120);
+})();
+
+fetch("https://api.github.com/repos/Mafy87/oktv-bootstrap/releases/latest")
+  .then(function(r) { return r.ok ? r.json() : null; })
+  .then(function(rel) {
+    if (!rel || !rel.assets) return;
+    var tag = String(rel.tag_name || "").replace(/^[vV]/, "");
+    for (var i = 0; i < rel.assets.length; i++) {
+      var a = rel.assets[i];
+      if (a && a.name && a.name.toLowerCase().indexOf(".apk") !== -1 && a.browser_download_url) {
+        var btn = document.getElementById("dl-btn");
+        if (btn) btn.href = a.browser_download_url;
+        if (tag) {
+          var vl = document.getElementById("ver-label");
+          if (vl) vl.textContent = "v" + tag;
+          var dt = document.getElementById("dl-btn-txt");
+          if (dt) dt.textContent = dt.textContent.replace(/v[0-9.]+/, "v" + tag);
+        }
+        if (window.location.search.indexOf("dl=1") !== -1) {
+          window.location.href = a.browser_download_url;
+        }
+        break;
+      }
+    }
+  }).catch(function() {});
+</script>
+</body>
+</html>
